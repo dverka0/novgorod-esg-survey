@@ -224,10 +224,10 @@ function send(hit,s24,lvl,bl){const st_=document.getElementById('snd');if(!SHEET
 function results(){
  const f=flags(A),s=st(A),hit=[],near=[];
  M.forEach(m=>{if(!m.f[s])return;const ms=[];for(let i=4;i<22;i++)if(m.f[i]&&!f[i])ms.push(i);if(!ms.length)hit.push(m);else if(ms.length===1)near.push([m,ms[0]])});
- const es=Q.filter(q=>q.esg&&vis(q)),max=es.length*2,raw=es.reduce((n,q)=>n+ +A[q.id],0),s24=max?Math.round(raw/max*24):0;
+ const es=Q.filter(q=>q.esg&&vis(q)),max=es.length*2,raw=es.reduce((n,q)=>n+(+A[q.id]||0),0),s24=max?Math.round(raw/max*24):0;
  const lvl=s24<=7?'Начальный':s24<=15?'Средний':'Продвинутый';
  const lt={'Начальный':'Устойчивые практики только начинают формироваться: это нормальная отправная точка.','Средний':'Базовые практики уже есть, остаётся закрыть отдельные пробелы.','Продвинутый':'Устойчивые практики выстроены системно.'}[lvl];
- const bl={};es.forEach(q=>{(bl[q.b]=bl[q.b]||[0,0]);bl[q.b][0]+=+A[q.id];bl[q.b][1]+=2});
+ const bl={};es.forEach(q=>{(bl[q.b]=bl[q.b]||[0,0]);bl[q.b][0]+=(+A[q.id]||0);bl[q.b][1]+=2});
  const weak=es.filter(q=>+A[q.id]<2).sort((a,b)=>+A[a.id]-+A[b.id]);const rc=[];
  weak.forEach(q=>{if(rc.length<3&&!rc.some(p=>p.b===q.b))rc.push(q)});weak.forEach(q=>{if(rc.length<3&&!rc.includes(q))rc.push(q)});
  const types=[...new Set(hit.map(m=>m.type))];
